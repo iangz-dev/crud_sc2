@@ -1,0 +1,80 @@
+{% extends 'public/layout.html' %}
+{% block title %}Registrar Planta{% endblock %}
+
+{% block body %}
+
+
+<section>
+    <h2>
+        <a href="/" class="left" title="Volver"><i class="bi bi-arrow-left-circle"></i></a>
+        Registrar Nueva Planta
+        <hr>
+    </h2>
+
+    <form action="{{ url_for('formAddPlanta') }}" method="POST" class="mb-3" autocomplete="off" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col">
+                <label for="marca">Nombre</label>
+                <input type="text" name="nombre" class="form-control" required>
+            </div>
+            <div class="col">
+                <label for="modelo">Nombre Científico</label>
+                <input type="text" name="ncientifico" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label for="year">Tipo</label>
+                <input type="text" name="tipo" class="form-control" required>
+                <!-- <select name="year" class="form-control" required> -->
+                <!--    <option value="">--- Seleccione el año ---</option> -->
+                <!--     {% for year in range(2022,2009,-1) %} -->
+                <!--         <option value="{{ year }}"> {{ year }}</option> -->
+                <!--    {% endfor %} -->
+                <!--  </select> -->
+            </div>
+            <div class="col">
+                <label for="color">Luz</label>
+                <select name="luz" class="form-control" required>
+                    <option value="">--- Seleccione ---</option>
+                    <option value="Directa">Directa</option>
+                    <option value="Indirecta">Indirecta</option>
+                    <option value="Interior">Interior</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label for="puertas">Frecuencia de Riego</label>
+                <input type="text" name="frec_riego" class="form-control" required>
+            </div>
+
+            <div class="col">
+                <label for="puertas">En Stock</label>
+                <br><br>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="stock" value="Si" checked>
+                    <label class="form-check-label" for="favorito">Si</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="stock" value="No">
+                    <label class="form-check-label" for="favorito">No</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col">
+                <label for="foto">Foto</label> <br><br>
+                <input type="file" name="foto" class="form-control-file" accept="image/*" required>
+            </div>
+        </div>
+        <hr>
+
+        <input class="button-primary mt-3 btn btn-info btn-block bold" type="submit" value="Guardar Registro">
+    </form>
+</section>
+
+{% endblock %}

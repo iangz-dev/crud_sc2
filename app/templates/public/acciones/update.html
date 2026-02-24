@@ -1,0 +1,101 @@
+{% extends 'public/layout.html' %}
+{% block title %}Registrar Planta{% endblock %}
+
+{% block body %}
+
+
+<section>
+    <h2>
+        <a href="/" class="left" title="Volver"><i class="bi bi-arrow-left-circle"></i></a>
+        Actualizar Información de la Planta
+        <hr>
+    </h2>
+
+    {% if (dataInfo) %}
+      <form action="{{ url_for('formActualizarPlanta', idPlanta = dataInfo.id ) }}" method="POST" class="mb-3" autocomplete="off" enctype="multipart/form-data">
+        <input type="text" class="form-control" name="id" value="{{ dataInfo.id }}" required hidden>
+        
+        <div class="row">
+            <div class="col">
+                <label for="nombre">Nombre</label>
+                <input type="text" name="nombre" value="{{ dataInfo.nombre }}" class="form-control">
+            </div>
+            <div class="col">
+                <label for="ncientifico">Nombre Científico</label>
+                <input type="text" name="ncientifico" value="{{ dataInfo.ncientifico }}" class="form-control">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label for="tipo">Tipo</label>
+                <input type="text" name="tipo" value="{{ dataInfo.tipo }}" class="form-control">
+            </div>
+
+            <div class="col">
+                <label for="luz">Luz</label>
+                {% with  colores = ["Directa","Indirecta","Interior"] %}
+                <select name="luz" class="form-control">
+                    {% for color in colores %}
+                        {% if(color == dataInfo.luz) %}
+                            <option value="{{ color }}" selected>{{ color }}</option>
+                        {% else %}
+                            <option value="{{ color }}">{{ color }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+                {% endwith %}
+            </div>
+        </div>
+
+        
+        <div class="row">
+            <div class="col">
+                <label for="frec_riego">Frecuencia de Riego</label>
+                <input type="text" name="frec_riego" value="{{ dataInfo.frec_riego }}" class="form-control">
+            </div>
+
+            <div class="col">
+                <label for="stock">En Stock</label>
+                <br><br>
+                <div class="form-check form-check-inline">
+
+                    <input class="form-check-input" type="radio" name="stock" value="Si" {{ dataInfo.stock =='Si' and 'checked' or '' }}>
+                    <label class="form-check-label" for="favorito">Si</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="stock" value="No" {{ 'checked' if dataInfo.stock =='No' else '' }}>
+                    <label class="form-check-label" for="favorito">No</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            {% set urlPlanta = '/static/assets/fotos_plantas/' %}
+            <div class="col-md-6">
+                {% if(dataInfo.foto !="") %}
+                        <img src="{{ urlPlanta }}{{ dataInfo.foto }}" class="foto_update" alt="{{ dataInfo.nombre }}">
+                    {% else %}
+                        <img src="{{ urlPlanta }}sin_foto.jpg" class="foto_update" alt="coche">
+                {% endif %}
+            </div>
+            <div class="col-md-6">
+                <label for="foto">Cambiar Foto</label>
+                <input type="file" name="foto" class="form-control-file" accept="image/*">
+            </div>
+        </div>
+        <hr>
+        <input class="button-primary mt-3 btn btn-info btn-block bold" type="submit" value="Guardar Actualización">
+    </form>
+
+      {% else %}
+      <div class="col-12">
+          <h2 class="text-center">
+              No existe la planta
+          </h2>
+      </div>
+{% endif %}
+
+</section>
+
+{% endblock %}

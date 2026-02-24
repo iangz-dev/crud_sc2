@@ -1,0 +1,62 @@
+
+<!-- {{ miData }} -->
+{% if (miData) %}
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Nombre Científico</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Foto</th>
+                <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for planta in miData %}
+            {% with urlPlanta = '/static/assets/fotos_plantas/' %}
+            <tr id="Registro_{{ planta.id }}">
+                <th scope="row">{{ loop.index }}</th>
+                <td>{{ planta.nombre }}</td>
+                <td>{{ planta.ncientifico }}</td>
+                <td>{{ planta.tipo }}</td>
+                <td>
+                    {% if(planta.foto !="") %}
+                    <img src="{{ urlPlanta }}{{ planta.foto }}" class="sin_foto_mini" alt="{{ planta.nombre }}">
+                    {% else %}
+                    <img src="{{ urlPlanta }}sin_foto.jpg" class="sin_foto_mini" alt="coche">
+                    {% endif %}
+                </td>
+                <td width="300">
+                    <span style="display: flex; justify-content:space-between;">
+                        <a href="{{ url_for('viewDetallePlanta', idPlanta = planta.id ) }}" type="button"
+                            class="btn btn-warning btn-sm" tooltip="Ver Registro">
+                            <i class="bi bi-eye"></i>
+                            Ver
+                        </a>
+                        <a href="{{ url_for('formViewUpdate', id = planta.id ) }}" class="btn btn-info btn-sm"
+                            tooltip="Actualizar Registro">
+                            <i class="bi bi-arrow-clockwise"></i>
+                            Actualizar
+                        </a>
+                        <a href="#" id="id_{{ planta.id }}" data-foto="{{ planta.foto }}" onclick="eliminarPlantaJavaScript('{{ planta.id }}');" class="btn btn-danger btn-sm"
+                            tooltip="Eliminar Registro">
+                            <i class="bi bi-trash3"></i>
+                            Eliminar
+                        </a>
+                    </span>
+                </td>
+            </tr>
+            {% endwith %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="row mb-5">
+    <div class="col-md-12">
+        <h3 class="text-center">No hay Plantas</h3>
+    </div>
+</div>
+{% endif %}

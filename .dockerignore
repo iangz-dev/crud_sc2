@@ -1,0 +1,28 @@
+# Entorno virtual
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Archivos de sistema
+*.log
+*.sqlite3
+*.db
+
+# Git
+.git
+.gitignore
+
+# Variables sensibles
+.env
+
+# Docker
+Dockerfile
+docker-compose.yml
+
+# VS Code
+.vscode/
+
+# Archivos temporales
+*.swp
+*.tmp

@@ -1,0 +1,48 @@
+{% extends 'public/layout.html' %}
+{% block title %}Registrar Planta{% endblock %}
+
+{% block body %}
+<!-- Corregir URL -->
+<section>
+    <h2>
+        <a href="/" class="left" title="Volver"><i class="bi bi-arrow-left-circle"></i></a>
+        Detalles de Planta
+        <hr>
+    </h2>
+
+    {% if (infoPlanta) %}
+    
+    <!-- {{infoPlanta}} -->
+
+    <div class="card" style="width: 25rem;">
+      {% set urlPlanta = '/static/assets/fotos_plantas/' %}
+        {% if(infoPlanta.foto) %}
+          <img src="{{ urlPlanta }}{{ infoPlanta.foto }}" class="card-img-top" alt="coche">
+        {% else %}
+          <img src="{{ urlPlanta }}sin_foto.jpg" class="card-img-top sin_foto" alt="coche">
+        {% endif %}
+
+        <div class="card-body">
+          <h5 class="card-title"> <strong>{{ infoPlanta.nombre }}</strong></h5>
+        </div>
+
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">Nombre Científico: <strong>{{ infoPlanta.ncientifico }}</strong></li>
+          <li class="list-group-item">Tipo: <strong>{{ infoPlanta.tipo }}</strong></li>
+          <li class="list-group-item">Luz: <strong>{{ infoPlanta.luz }}</strong></li>
+          <li class="list-group-item">Frecuencia de riego: <strong>{{ infoPlanta.frec_riego }}</strong></li>
+          <li class="list-group-item">En stock: <strong>{{ infoPlanta.stock }}</strong></li>
+        </ul>
+      </div>
+
+      {% else %}
+      <div class="col-12">
+          <h2 class="text-center">
+              No existe la planta
+          </h2>
+      </div>
+{% endif %}
+
+</section>
+
+{% endblock %}
